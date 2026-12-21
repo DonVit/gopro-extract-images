@@ -58,9 +58,18 @@ export async function analyzeFrames(directory, { log = () => {}, signal, quality
     .map(entry => entry.name).sort();
   const report = [];
   if (frames.length) {
-    log(`Analyzing ${frames.length} frames locally at ${quality} quality.`);
-    const openAnalysis = quality === 'low' ? openLowAnalysis : (await import('./vision-analysis.js')).openVisionAnalysis;
-    const analyzer = await openAnalysis({ log, signal, quality });
+    const mode = quality === 'codex' ? 'with Codex' : `locally at ${quality} quality`;
+    log(`Analyzing ${frames.length} frames ${mode}.`);
+    let analyzer;
+    if (quality === 'low') {
+      analyzer = await openLowAnalysis({ log, signal });
+    } else if (quality === 'codex') {
+      const { openCodexAnalysis } = await import('./codex-analysis.js');
+      analyzer = await openCodexAnalysis({ signal });
+    } else {
+      const { openVisionAnalysis } = await import('./vision-analysis.js');
+      analyzer = await openVisionAnalysis({ log, signal, quality });
+    }
     try {
       for (const frame of frames) {
         signal?.throwIfAborted();

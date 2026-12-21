@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util';
 
-export const analysisQualities = ['low', 'medium', 'high', 'higher'];
+export const analysisQualities = ['low', 'medium', 'high', 'higher', 'codex'];
 
 const options = {
   'output-dir': { type: 'string', default: 'output' },
@@ -55,9 +55,9 @@ export const helpText = `Usage: frame-extractor INPUT.mp4 [options]
   --exposure-fraction N       Rejection fraction in (0, 1] [0.98]
   --min-sharpness N           Minimum Laplacian variance on 8-bit luminance [25]
   --no-contact-sheet          Skip contact sheets
-  --no-analysis               Skip local object and text analysis after extraction
+  --no-analysis               Skip object and text analysis after extraction
   --analyze-only DIRECTORY    Analyze an existing result directory with a frames/ folder
-  --analysis-quality LEVEL   Local analysis mode, low, medium, high, or higher [low]
+  --analysis-quality LEVEL   Analysis preset, low, medium, high, higher, or codex [low]
   --prepare-model             Populate or validate the local model cache
   -h, --help                  Show this help
   -v, --version               Show the CLI version
@@ -70,7 +70,7 @@ export function parseOptions(args) {
   const prepareModel = values['prepare-model'];
   const analysisQuality = values['analysis-quality'];
   if (!analysisQualities.includes(analysisQuality)) {
-    throw new Error('--analysis-quality must be low, medium, high, or higher');
+    throw new Error(`--analysis-quality must be one of ${analysisQualities.join(', ')}`);
   }
   if (values['analyze-only'] !== undefined) {
     if (!values['analyze-only'].trim()) throw new Error('--analyze-only requires a result directory');

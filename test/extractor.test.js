@@ -23,7 +23,9 @@ test('runs analysis by default and supports using a previously extracted result'
   assert.equal(parseOptions(['--analyze-only', 'output/example', '--analysis-quality', 'high']).analysisQuality, 'high');
   assert.equal(parseOptions(['example.mp4', '--analysis-quality', 'higher']).analysisQuality, 'higher');
   assert.equal(parseOptions(['--analyze-only', 'output/example', '--analysis-quality', 'higher']).analysisQuality, 'higher');
-  assert.throws(() => parseOptions(['example.mp4', '--analysis-quality', 'maximum']), /must be low, medium, high, or higher/);
+  assert.equal(parseOptions(['example.mp4', '--analysis-quality', 'codex']).analysisQuality, 'codex');
+  assert.equal(parseOptions(['--analyze-only', 'output/example', '--analysis-quality', 'codex']).analysisQuality, 'codex');
+  assert.throws(() => parseOptions(['example.mp4', '--analysis-quality', 'maximum']), /must be one of low, medium, high, higher, codex/);
   assert.throws(() => parseOptions(['example.mp4', '--analyze-only', 'output/example']), /already in it/);
 });
 
@@ -33,7 +35,7 @@ test('writes a separate report for each analysis level on an empty extraction', 
   try {
     await mkdir(join(output, 'frames'));
     await writeFile(join(output, 'frame_analysis.json'), '[{"frame":"manual.jpg"}]');
-    for (const [quality, suffix] of Object.entries({ low: 'local', medium: 'medium', high: 'high', higher: 'higher' })) {
+    for (const [quality, suffix] of Object.entries({ low: 'local', medium: 'medium', high: 'high', higher: 'higher', codex: 'codex' })) {
       const { path, count } = await analyzeFrames(output, { quality });
       assert.equal(path, join(output, `frame_analysis.${suffix}.json`));
       assert.equal(count, 0);
@@ -42,6 +44,57 @@ test('writes a separate report for each analysis level on an empty extraction', 
     assert.equal(await readFile(join(output, 'frame_analysis.json'), 'utf8'), '[{"frame":"manual.jpg"}]');
   } finally {
     await rm(output, { recursive: true, force: true });
+  }
+});
+
+test('writes Codex frame analysis using a GPS-free attachment and preserves a report on failure', async () => {
+  const { analyzeFrames } = await import('../src/analysis.js');
+  const directory = await mkdtemp(join(tmpdir(), 'frame-extractor-codex-test-'));
+  const savedCommand = process.env.FRAME_EXTRACTOR_CODEX;
+  const savedBaseUrl = process.env.OPENAI_BASE_URL;
+  const stub = join(directory, 'codex-stub.mjs');
+  try {
+    await mkdir(join(directory, 'frames'));
+    const frame = 'frame_000001.jpg';
+    const pixels = await sharp({ create: { width: 32, height: 24, channels: 3, background: '#ff0000' } }).jpeg().toBuffer();
+    const original = embedGps(pixels, 'jpeg', { latitude: 45, longitude: 6, fix_type: '2d' });
+    await writeFile(join(directory, 'frames', frame), original);
+    await writeFile(stub, `
+      import assert from 'node:assert/strict';
+      import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+      const args = process.argv.slice(2);
+      const value = flag => args[args.indexOf(flag) + 1];
+      assert(args.includes('exec') && args.includes('--ephemeral'));
+      assert(args.includes('model_provider="openai"'));
+      assert.equal(process.env.OPENAI_BASE_URL, undefined);
+      assert.equal(value('--sandbox'), 'read-only');
+      const attachment = readFileSync(value('--image'));
+      assert(!attachment.includes(Buffer.from([69, 120, 105, 102, 0, 0])));
+      const schema = JSON.parse(readFileSync(value('--output-schema'), 'utf8'));
+      assert.deepEqual(schema.required, ['objects', 'text']);
+      assert.match(readFileSync(0, 'utf8'), /attached GoPro frame/);
+      const result = existsSync(new URL('./fail', import.meta.url))
+        ? { objects: [], text: 'wrong type' }
+        : { objects: ['trail sign'], text: ['SKI SCHOOL'] };
+      writeFileSync(value('--output-last-message'), JSON.stringify(result));
+    `);
+    process.env.FRAME_EXTRACTOR_CODEX = stub;
+    process.env.OPENAI_BASE_URL = 'https://example.invalid';
+    const { path, count } = await analyzeFrames(directory, { quality: 'codex' });
+    assert.equal(count, 1);
+    assert.equal(path, join(directory, 'frame_analysis.codex.json'));
+    const published = await readFile(path, 'utf8');
+    assert.deepEqual(JSON.parse(published), [{ frame, objects: ['trail sign'], text: ['SKI SCHOOL'] }]);
+    assert.deepEqual(await readFile(join(directory, 'frames', frame)), original);
+    await writeFile(join(directory, 'fail'), '');
+    await assert.rejects(analyzeFrames(directory, { quality: 'codex' }), /Codex returned an invalid text array/);
+    assert.equal(await readFile(path, 'utf8'), published);
+  } finally {
+    if (savedCommand === undefined) delete process.env.FRAME_EXTRACTOR_CODEX;
+    else process.env.FRAME_EXTRACTOR_CODEX = savedCommand;
+    if (savedBaseUrl === undefined) delete process.env.OPENAI_BASE_URL;
+    else process.env.OPENAI_BASE_URL = savedBaseUrl;
+    await rm(directory, { recursive: true, force: true });
   }
 });
 

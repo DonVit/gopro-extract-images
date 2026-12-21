@@ -26,7 +26,7 @@ The default model cache on Windows is `%LOCALAPPDATA%\frame-extractor`. On other
 | `high` | `vision/qwen3-vl-4b/` | `model.gguf`, `projector.gguf` | 3.38 GB total |
 | `higher` | `vision/qwen3-vl-8b/` | `model.gguf`, `projector.gguf` | 6.31 GB total |
 
-On Windows x64, the CLI checks for the pinned Vulkan executable at `.model-cache/vision/llama.cpp-b13565/llama-server.exe` in the project. If it is absent, the CLI uses or installs the portable runtime under `vision/llama.cpp-b13565/` in the model cache. On other platforms, put a multimodal `llama-server` on `PATH`. Set `FRAME_EXTRACTOR_LLAMA_SERVER` to the path of a specific executable to override the lookup. If Windows returns `Access is denied` from the app cache, use the working executable in the project cache or set the override to an executable Windows allows. [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
+On Windows x64, the CLI checks for the pinned Vulkan executable at `.model-cache/vision/llama.cpp-b13565/llama-server.exe` in the project. If it is absent, the CLI uses or installs the portable runtime under `vision/llama.cpp-b13565/` in the model cache. The installer uses Windows’ built-in ZIP-capable `tar.exe`, including when the CLI is launched from Git Bash. On other platforms, put a multimodal `llama-server` on `PATH`. Set `FRAME_EXTRACTOR_LLAMA_SERVER` to the path of a specific executable to override the lookup. If Windows returns `Access is denied` from the app cache, use the working executable in the project cache or set the override to an executable Windows allows. [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
 
 The Windows CLI prefers the first NVIDIA device reported by llama.cpp. To choose another device, list the devices with the executable you use and set `FRAME_EXTRACTOR_LLAMA_DEVICE` to its ID. These PowerShell commands use the project copy and show an example device ID.
 
@@ -38,7 +38,7 @@ npm start -- --analyze-only ./output/GH010001 --analysis-quality high
 
 The `higher` preset lets llama.cpp fit model layers to available GPU memory and keep the remaining layers in system RAM. Processing may take longer when the model uses both CPU and GPU.
 
-## Local object and text analysis
+## Object and text analysis
 
 The CLI detects objects and reads visible text after extraction. Use `--analyze-only` to rerun this step on an existing result directory containing a `frames/` folder. This mode takes an optional `--analysis-quality` value and reads the saved JPEG and PNG frames directly.
 
@@ -48,12 +48,13 @@ npm start -- --analyze-only ./output/GH010001 --analysis-quality high
 npm start -- --analyze-only ./output/GH010001 --analysis-quality higher
 ```
 
-| Quality | Local model | Report |
+| Quality | Analysis engine | Report |
 | --- | --- | --- |
 | `low` (default) | YOLOX-Nano with COCO labels, PP-OCRv3, and English/French Tesseract on CPU | `frame_analysis.local.json` |
 | `medium` | Quantized Qwen3-VL 2B Instruct with images up to 1280 px on the longest edge | `frame_analysis.medium.json` |
 | `high` | Quantized Qwen3-VL 4B Instruct with images up to 1920 px on the longest edge | `frame_analysis.high.json` |
 | `higher` | Quantized Qwen3-VL 8B Instruct with images up to 2304 px on the longest edge | `frame_analysis.higher.json` |
+| `codex` | Online image analysis with the Codex CLI | `frame_analysis.codex.json` |
 
 See the [GH011667 comparison matrix](FRAME_ANALYSIS_COMPARISON.md) for the frame-by-frame comparison of `low`, `medium`, `high`, `higher`, and the Codex report.
 
@@ -72,6 +73,18 @@ Each report is a JSON array with one record per frame. The CLI writes the report
 The Qwen presets identify objects from the complete image and use Tesseract and Qwen to transcribe cropped text regions. Inference runs on your machine and works offline once the required files are cached. Distant or blurred lettering can be missed or misread.
 
 The `higher` preset routes more uncertain OCR crops through the 8B model and checks the full image for text when the detector finds no crops.
+
+### Codex CLI setup
+
+Install or update the Codex CLI and sign in. The `codex` preset uses the CLI’s saved authentication and requires an internet connection. [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli)
+
+```sh
+npm install -g @openai/codex@latest
+codex login
+npm start -- --analyze-only ./output/GH010001 --analysis-quality codex
+```
+
+You can also pass `--analysis-quality codex` with an input MP4 to run it after extraction. Selecting this preset sends a temporary copy of each selected frame to OpenAI’s Codex service. The copies have embedded EXIF and GPS metadata removed. The report is saved beside the extracted frames as `frame_analysis.codex.json`. Set `FRAME_EXTRACTOR_CODEX` to select a specific Codex executable.
 
 ## Frame-selection encoder
 
@@ -101,7 +114,7 @@ If the CLIP download is unreachable, the automatic model choice tries a checksum
 | `--gps-max-offset SECONDS` | `1` | Maximum separation between a frame and its matched GPS fix. |
 | `--no-contact-sheet` | Off | Skip contact sheets. |
 | `--no-analysis` | Off | Skip object and text analysis after extraction. |
-| `--analysis-quality LEVEL` | `low` | Choose `low`, `medium`, `high`, or `higher` for object and text analysis. |
+| `--analysis-quality LEVEL` | `low` | Choose `low`, `medium`, `high`, `higher`, or `codex` for object and text analysis. |
 
 ### Image quality filter
 

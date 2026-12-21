@@ -33,7 +33,7 @@ Expose `frame-extractor` through the npm package's `bin` entry. Document the sup
 | `--quality-filter` | Disabled | Enable checks for near-black, near-white, and blurry frames. |
 | `--no-contact-sheet` | Contact sheets enabled | Skip sheet generation. |
 | `--no-analysis` | Local analysis enabled | Skip object detection and text recognition after extraction. |
-| `--analysis-quality` | `low` | Choose `low` for YOLOX-Nano and OCR, `medium` for Qwen3-VL 2B, `high` for Qwen3-VL 4B, or `higher` for Qwen3-VL 8B with automatic GPU memory fitting. |
+| `--analysis-quality` | `low` | Choose `low` for YOLOX-Nano and OCR, `medium` for Qwen3-VL 2B, `high` for Qwen3-VL 4B, `higher` for Qwen3-VL 8B, or `codex` for online Codex CLI analysis. |
 
 Use `frame-extractor --analyze-only RESULT_DIRECTORY --analysis-quality high` to analyze an existing extraction with the high preset.
 
@@ -90,7 +90,7 @@ output/
 - Require latitude and longitude to appear under GPS in Windows File Explorer Properties → Details for exported JPEGs. Verify the EXIF values in both JPEG and PNG with an independent metadata reader. The Windows GPS property policy documents JPEG as a supported container. [Microsoft Windows GPS photo metadata policy](https://learn.microsoft.com/en-us/windows/win32/wic/-wic-photoprop-system-gps-latitude)
 - Generate paginated contact sheets in timestamp order, with a frame number and timestamp on each tile. Preserve aspect ratio, cap the number of thumbnails per page, and include every selected frame. Produce no sheet pages for a zero-frame result or when sheets are disabled. A contact sheet combines multiple locations and carries no single GPS fix.
 - Write versioned UTF-8 JSON. Store paths relative to the result directory with `/` separators. Timestamp values are seconds from the first decoded frame and must retain sufficient precision to map selections back to the source.
-- After publishing the extraction, identify objects and transcribe readable text locally. Include one record per frame with its filename and arrays of object labels and text. Write `frame_analysis.local.json` for low, `frame_analysis.medium.json` for medium, `frame_analysis.high.json` for high, or `frame_analysis.higher.json` for higher. Publish the report only after every frame is processed. An analysis retry can reuse the saved frames.
+- After publishing the extraction, identify objects and transcribe readable text with the selected preset. Include one record per frame with its filename and arrays of object labels and text. Write `frame_analysis.local.json` for low, `frame_analysis.medium.json` for medium, `frame_analysis.high.json` for high, `frame_analysis.higher.json` for higher, or `frame_analysis.codex.json` for codex. The codex preset sends temporary copies with embedded GPS metadata removed to OpenAI’s Codex service. Publish the report only after every frame is processed. An analysis retry can reuse the saved frames.
 
 | JSON field | Required contents |
 | --- | --- |

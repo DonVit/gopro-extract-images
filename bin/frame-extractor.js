@@ -11,7 +11,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 async function describeFrames(directory, quality, context) {
   const { analyzeFrames } = await import('../src/analysis.js');
   const { path, count } = await analyzeFrames(directory, { ...context, quality });
-  console.log(`Analyzed ${count} frames locally.`);
+  console.log(`Analyzed ${count} frames ${quality === 'codex' ? 'with Codex' : 'locally'}.`);
   console.log(path);
 }
 

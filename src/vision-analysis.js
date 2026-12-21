@@ -12,6 +12,7 @@ import { openTextReader } from './ocr.js';
 import { openTextDetector } from './text-detection.js';
 
 const repository = 'ai/qwen3-vl';
+const runFile = promisify(execFile);
 const presets = {
   medium: {
     size: '2b', edge: 1280, modelSize: '1.13 GB', projectorSize: '819 MB',
@@ -102,12 +103,16 @@ async function prepareRuntime(context) {
   await mkdir(dirname(directory), { recursive: true });
   const staging = await mkdtemp(`${directory}-`);
   try {
-    const tar = spawn('tar.exe', ['-xf', archive, '-C', staging], {
-      stdio: 'ignore', windowsHide: true, signal: context.signal,
-    });
-    const [exitCode] = await once(tar, 'close');
-    if (exitCode !== 0) throw new Error(`Could not extract the llama.cpp runtime from ${archive}`);
-    await access(join(staging, 'llama-server.exe'));
+    // Windows tar supports ZIP archives. Git Bash can put GNU tar first on PATH.
+    const tar = join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+    try {
+      await runFile(tar, ['-xf', archive, '-C', staging], { windowsHide: true, signal: context.signal });
+      await access(join(staging, 'llama-server.exe'));
+    } catch (error) {
+      context.signal?.throwIfAborted();
+      const details = error.stderr?.trim() || error.message;
+      throw new Error(`Could not extract the llama.cpp runtime from ${archive}. ${details}`, { cause: error });
+    }
     try {
       await rename(staging, directory);
     } catch (error) {
@@ -121,6 +126,7 @@ async function prepareRuntime(context) {
 }
 
 async function prepareVision(preset, name, log, signal) {
+  const executable = await prepareRuntime({ log, signal });
   const controller = new AbortController();
   const setupSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal;
   const context = { log, signal: setupSignal };
@@ -130,12 +136,12 @@ async function prepareVision(preset, name, log, signal) {
     url: `https://registry-1.docker.io/v2/${repository}/blobs/sha256:${preset[kind]}`,
     downloadHeaders, cachePath: join('vision', `qwen3-vl-${preset.size}`, `${kind}.gguf`),
   }, context));
-  const setup = [prepareRuntime(context), ...assets];
   try {
-    return await Promise.all(setup);
+    const [model, projector] = await Promise.all(assets);
+    return [executable, model, projector];
   } catch (error) {
     controller.abort(error);
-    await Promise.allSettled(setup);
+    await Promise.allSettled(assets);
     throw error;
   }
 }
@@ -164,7 +170,7 @@ async function startServer(executable, model, projector, preset, log, signal) {
   }
   let device = process.env.FRAME_EXTRACTOR_LLAMA_DEVICE;
   if (!device && process.platform === 'win32') {
-    const listing = await promisify(execFile)(executable, ['--list-devices'], {
+    const listing = await runFile(executable, ['--list-devices'], {
       windowsHide: true, signal, timeout: 15_000,
     }).catch(() => undefined);
     signal?.throwIfAborted();
