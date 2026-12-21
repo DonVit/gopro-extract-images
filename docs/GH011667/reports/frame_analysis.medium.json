@@ -1,0 +1,427 @@
+[
+  {
+    "frame": "frame_000001.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "skis",
+      "helmet",
+      "jacket",
+      "pole",
+      "sign",
+      "mountain",
+      "snow",
+      "slope",
+      "building",
+      "sky"
+    ],
+    "text": [
+      "20",
+      "CONSE DE LA SAULURE"
+    ]
+  },
+  {
+    "frame": "frame_000002.jpg",
+    "objects": [
+      "ski",
+      "person",
+      "mountain",
+      "snow",
+      "sign",
+      "slope",
+      "skis",
+      "pole",
+      "sun",
+      "sky",
+      "lakeside",
+      "trail"
+    ],
+    "text": [
+      "20",
+      "COFFEE DE LA SOULIE"
+    ]
+  },
+  {
+    "frame": "frame_000003.jpg",
+    "objects": [
+      "ski",
+      "person",
+      "mountain",
+      "snow",
+      "sign",
+      "slope",
+      "skis",
+      "sun",
+      "shadow",
+      "building",
+      "tree",
+      "cloud"
+    ],
+    "text": [
+      "20",
+      "DE LA",
+      "1234567890"
+    ]
+  },
+  {
+    "frame": "frame_000004.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "skis",
+      "snowboard",
+      "skiing",
+      "mountain",
+      "slope",
+      "ski lift",
+      "cable car",
+      "tower",
+      "sign",
+      "sky"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000005.jpg",
+    "objects": [
+      "ski",
+      "skier",
+      "snow",
+      "mountain",
+      "ski lift",
+      "gondola",
+      "cable car",
+      "person",
+      "sky",
+      "structure",
+      "sign",
+      "equipment"
+    ],
+    "text": [
+      "5"
+    ]
+  },
+  {
+    "frame": "frame_000006.jpg",
+    "objects": [
+      "ski lift",
+      "snow-covered mountain",
+      "skier",
+      "ski resort building",
+      "skiing equipment",
+      "ski slope",
+      "sky",
+      "cable car",
+      "metal structure",
+      "wooden frame",
+      "snow tracks",
+      "blue sky"
+    ],
+    "text": [
+      "50",
+      "128",
+      "ssuline"
+    ]
+  },
+  {
+    "frame": "frame_000007.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "skis",
+      "snowboard",
+      "skiing",
+      "mountain",
+      "slope",
+      "ski resort",
+      "lift",
+      "tower",
+      "sign",
+      "sky"
+    ],
+    "text": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "frame": "frame_000008.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "skis",
+      "snowboard",
+      "mountain",
+      "sun",
+      "sky",
+      "clouds",
+      "building",
+      "antenna",
+      "sign",
+      "slope"
+    ],
+    "text": [
+      "25",
+      "17"
+    ]
+  },
+  {
+    "frame": "frame_000009.jpg",
+    "objects": [
+      "sun",
+      "sky",
+      "mountain",
+      "snow",
+      "skiing slope",
+      "skier",
+      "lift tower",
+      "building",
+      "antenna",
+      "sign",
+      "clouds",
+      "valley"
+    ],
+    "text": [
+      "1234567890"
+    ]
+  },
+  {
+    "frame": "frame_000010.jpg",
+    "objects": [
+      "snow",
+      "mountain",
+      "sky",
+      "ski resort",
+      "sign",
+      "pole",
+      "building",
+      "slope",
+      "shadow",
+      "tree",
+      "person",
+      "equipment"
+    ],
+    "text": [
+      "COURCHEVEL"
+    ]
+  },
+  {
+    "frame": "frame_000011.jpg",
+    "objects": [
+      "ski",
+      "snow",
+      "mountain",
+      "skier",
+      "slope",
+      "building",
+      "sky",
+      "sun",
+      "flagpole",
+      "lift",
+      "tree",
+      "cloud"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000012.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "skis",
+      "snow",
+      "mountain",
+      "slope",
+      "building",
+      "sun",
+      "sky",
+      "clouds",
+      "tree",
+      "equipment"
+    ],
+    "text": [
+      "10",
+      "25",
+      "37",
+      "48",
+      "69",
+      "78",
+      "87",
+      "96",
+      "105",
+      "114",
+      "123",
+      "132",
+      "141",
+      "150",
+      "159",
+      "168"
+    ]
+  },
+  {
+    "frame": "frame_000013.jpg",
+    "objects": [
+      "ski",
+      "person",
+      "snow",
+      "mountain",
+      "building",
+      "skier",
+      "slope",
+      "sky",
+      "flagpole",
+      "sun",
+      "cloud",
+      "tree"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000014.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "snowboard",
+      "skier",
+      "slope",
+      "mountain",
+      "building",
+      "sign",
+      "pole",
+      "sun",
+      "sky",
+      "cloud"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000015.jpg",
+    "objects": [
+      "person",
+      "ski",
+      "snow",
+      "mountain",
+      "building",
+      "flag",
+      "slope",
+      "sun",
+      "sky",
+      "skier",
+      "trail",
+      "snowboard"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000016.jpg",
+    "objects": [
+      "ski",
+      "person",
+      "snow",
+      "sun",
+      "mountain",
+      "building",
+      "flag",
+      "skis",
+      "slope",
+      "chairlift",
+      "tree",
+      "sky"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000017.jpg",
+    "objects": [
+      "ski",
+      "skier",
+      "snow",
+      "sun",
+      "mountain",
+      "building",
+      "sign",
+      "slope",
+      "sky",
+      "tree",
+      "flag",
+      "lift"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000018.jpg",
+    "objects": [
+      "snow",
+      "mountain",
+      "ski resort",
+      "building",
+      "flag",
+      "people",
+      "skis",
+      "slope",
+      "sun",
+      "sky",
+      "trees",
+      "equipment"
+    ],
+    "text": [
+      "144",
+      "Pepsi Biscuit"
+    ]
+  },
+  {
+    "frame": "frame_000019.jpg",
+    "objects": [
+      "ski resort",
+      "snow-covered mountains",
+      "skiers",
+      "ski lift",
+      "building",
+      "sun",
+      "sky",
+      "snow",
+      "trees",
+      "signs",
+      "people",
+      "equipment"
+    ],
+    "text": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ]
+  },
+  {
+    "frame": "frame_000020.jpg",
+    "objects": [
+      "ski",
+      "snow",
+      "mountain",
+      "building",
+      "person",
+      "skier",
+      "slope",
+      "sun",
+      "sky",
+      "flag",
+      "chairlift",
+      "tree"
+    ],
+    "text": [
+      "OUVERT"
+    ]
+  }
+]

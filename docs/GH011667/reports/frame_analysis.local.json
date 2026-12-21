@@ -1,0 +1,163 @@
+[
+  {
+    "frame": "frame_000001.jpg",
+    "objects": [
+      "person",
+      "skis",
+      "stop sign"
+    ],
+    "text": [
+      "20"
+    ]
+  },
+  {
+    "frame": "frame_000002.jpg",
+    "objects": [
+      "person",
+      "stop sign",
+      "skis"
+    ],
+    "text": [
+      "20"
+    ]
+  },
+  {
+    "frame": "frame_000003.jpg",
+    "objects": [
+      "person",
+      "skis",
+      "stop sign"
+    ],
+    "text": [
+      "20",
+      "DE LA"
+    ]
+  },
+  {
+    "frame": "frame_000004.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000005.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000006.jpg",
+    "objects": [],
+    "text": []
+  },
+  {
+    "frame": "frame_000007.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000008.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000009.jpg",
+    "objects": [],
+    "text": []
+  },
+  {
+    "frame": "frame_000010.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": [
+      "COURCHEVEL"
+    ]
+  },
+  {
+    "frame": "frame_000011.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000012.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000013.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000014.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000015.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000016.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000017.jpg",
+    "objects": [
+      "person",
+      "skis"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000018.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": [
+      "144"
+    ]
+  },
+  {
+    "frame": "frame_000019.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000020.jpg",
+    "objects": [
+      "person"
+    ],
+    "text": [
+      "OUVERT"
+    ]
+  }
+]

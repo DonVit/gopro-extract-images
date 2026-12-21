@@ -1,0 +1,102 @@
+[
+  {
+    "frame": "frame_000001.jpg",
+    "objects": ["skier in a white jacket and black helmet", "skier in an orange jacket", "distant skiers", "skis", "ski poles", "red circular piste sign", "trail marker poles", "wooden chalet", "snow-covered piste with ski tracks", "rocky mountain peaks"],
+    "text": ["20", "COMBE DE LA SAULIRE"]
+  },
+  {
+    "frame": "frame_000002.jpg",
+    "objects": ["skier in a white jacket and black helmet", "skier in an orange jacket", "other skiers on the piste", "skis", "ski poles", "red circular piste sign", "trail marker poles", "wooden chalet", "snow-covered piste with ski tracks", "rocky mountain peaks"],
+    "text": ["20", "COMBE DE LA SAULIRE"]
+  },
+  {
+    "frame": "frame_000003.jpg",
+    "objects": ["two prominent skiers in white jackets and dark helmets", "other skiers on the piste", "skis", "ski poles", "red circular piste sign", "trail marker poles", "wooden chalet", "snow-covered piste with ski tracks", "rocky mountain peaks"],
+    "text": ["20", "COMBE DE LA SAULIRE"]
+  },
+  {
+    "frame": "frame_000004.jpg",
+    "objects": ["two foreground skiers in red-and-blue and black clothing", "skis", "ski poles", "helmets", "skiers near the lift", "lift terminal", "lift cables and pulley structure", "wooden trail map board", "utility hut", "rack of cylinders", "ridge-top building and antenna mast", "snow-covered rocky ridge"],
+    "text": ["SAULIRE Express"]
+  },
+  {
+    "frame": "frame_000005.jpg",
+    "objects": ["two skiers at the left edge", "skis", "ski poles", "helmets", "skiers near the lift", "lift terminal", "steel cable support tower", "lift cables and pulleys", "wooden trail map board", "directional signs", "snow-covered rocky ridge"],
+    "text": ["SAULIRE Express", "LA SAULIRE"]
+  },
+  {
+    "frame": "frame_000006.jpg",
+    "objects": ["skiers gathered near the lift", "lift terminal", "steel cable support tower", "lift cables and pulleys", "wooden trail map board", "wooden information building", "directional signs", "wooden fencing", "orange safety netting", "snow-covered rocky ridge"],
+    "text": ["SAULIRE Express", "LA SAULIRE", "Accueil information", "Welcome desk"]
+  },
+  {
+    "frame": "frame_000007.jpg",
+    "objects": ["skier in red-and-blue clothing", "skier in black clothing bending forward", "skis", "ski poles", "helmets", "utility hut", "rack of cylinders", "ridge-top building and antenna mast", "lift cables and pulley structure", "wooden trail map board", "partially visible lift terminal", "snow-covered rocky ridge"],
+    "text": ["SAULIR…"]
+  },
+  {
+    "frame": "frame_000008.jpg",
+    "objects": ["two foreground skiers in red-and-blue and black clothing", "distant skiers", "skis", "ski poles", "helmets", "wooden chalet", "utility hut", "rack of cylinders", "ridge-top building and antenna mast", "trail marker poles", "snow-covered piste and mountains"],
+    "text": []
+  },
+  {
+    "frame": "frame_000009.jpg",
+    "objects": ["distant skiers", "wooden chalet", "utility hut", "rack of cylinders", "ridge-top building and antenna mast", "trail marker poles", "snow-covered piste with ski tracks", "rocky mountain peaks"],
+    "text": []
+  },
+  {
+    "frame": "frame_000010.jpg",
+    "objects": ["black resort sign with a snowflake emblem", "wooden chalet at the left edge", "orange safety netting", "red and yellow trail marker poles", "distant buildings", "snow-covered piste with ski tracks", "mountain range"],
+    "text": ["COURCHEVEL"]
+  },
+  {
+    "frame": "frame_000011.jpg",
+    "objects": ["skier in dark clothing", "distant skiers", "skis", "ski poles", "wooden chalet", "ridge-top building and antenna mast", "trail marker poles", "snow-covered piste with ski tracks", "rocky mountain peaks"],
+    "text": []
+  },
+  {
+    "frame": "frame_000012.jpg",
+    "objects": ["skier in black clothing", "skier in red-and-blue clothing farther ahead", "distant skiers", "skis", "ski poles", "wooden chalet", "red-and-white flag", "trail marker poles", "groomed snow with ski tracks", "exposed rock outcrops"],
+    "text": []
+  },
+  {
+    "frame": "frame_000013.jpg",
+    "objects": ["skier in black clothing", "skier in red-and-blue clothing", "skiers near the chalet", "skis", "ski poles", "wooden restaurant chalet", "red-and-white flag", "trail signs and marker poles", "groomed snow with ski tracks", "exposed rock outcrops"],
+    "text": []
+  },
+  {
+    "frame": "frame_000014.jpg",
+    "objects": ["foreground skier in red-and-blue clothing", "skiers near the chalet", "skis", "ski poles", "wooden restaurant chalet", "red-and-white flag", "raised terrace with a roofed structure", "trail signs and marker poles", "snow-covered piste and mountains"],
+    "text": ["Les Pierres Plates"]
+  },
+  {
+    "frame": "frame_000015.jpg",
+    "objects": ["foreground skier in red-and-blue clothing", "skiers near the chalet", "skis", "ski poles", "wooden restaurant chalet", "red-and-white flag", "raised terrace with a roofed structure", "ski racks", "trail signs and marker poles", "snow-covered piste and mountains"],
+    "text": ["Restaurant", "Les Pierres Plates"]
+  },
+  {
+    "frame": "frame_000016.jpg",
+    "objects": ["foreground skier in red-and-blue clothing", "groups of skiers", "skis", "ski poles", "wooden restaurant chalet", "red-and-white flag", "ski racks", "raised terrace", "trail signs and padded marker poles", "snow-covered piste and mountains"],
+    "text": ["Restaurant", "Les Pierres Plates"]
+  },
+  {
+    "frame": "frame_000017.jpg",
+    "objects": ["skier in red-and-blue clothing at the right", "groups of skiers", "skis", "ski poles", "helmet and goggles", "wooden restaurant chalet", "red-and-white flag", "ski racks", "raised terrace", "trail signs and padded marker poles", "snow-covered piste and mountains"],
+    "text": ["Restaurant", "Les Pierres Plates"]
+  },
+  {
+    "frame": "frame_000018.jpg",
+    "objects": ["multiple skiers", "skis", "ski poles", "wood-and-stone restaurant chalet", "red-and-white flag", "ski racks", "green canopy", "freestanding display board", "directional signposts", "orange-padded poles", "snow-covered piste and mountain peaks"],
+    "text": ["Restaurant", "Les Pierres Plates"]
+  },
+  {
+    "frame": "frame_000019.jpg",
+    "objects": ["skiers on the piste and beside the restaurant", "skis", "ski poles", "wood-and-stone restaurant chalet", "green canopy", "freestanding display board", "ski racks", "partly visible red-and-white flag", "directional signposts", "orange-padded poles", "snow-covered piste and mountain peaks"],
+    "text": ["Restaurant", "Les Pierres Plates", "OUVERT"]
+  },
+  {
+    "frame": "frame_000020.jpg",
+    "objects": ["skiers in black, orange, and blue clothing on the piste", "group of skiers by the restaurant", "skis", "ski poles", "helmets", "wood-and-stone restaurant chalet", "green canopy", "freestanding display board", "ski racks", "terrace stairs", "directional signpost", "orange-padded poles", "snow-covered piste and mountain peaks"],
+    "text": ["Restaurant", "Les Pierres Plates", "OUVERT"]
+  }
+]

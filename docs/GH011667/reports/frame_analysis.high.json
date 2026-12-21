@@ -1,0 +1,398 @@
+[
+  {
+    "frame": "frame_000001.jpg",
+    "objects": [
+      "skier in white jacket",
+      "ski poles",
+      "snowy mountain slope",
+      "red circular sign",
+      "blue sky",
+      "distant snow-covered peaks",
+      "ski lift station",
+      "shadow of skier",
+      "snow tracks on ground",
+      "black ski boot",
+      "white helmet",
+      "group of distant skiers"
+    ],
+    "text": [
+      "20",
+      "DE LA SATLEE"
+    ]
+  },
+  {
+    "frame": "frame_000002.jpg",
+    "objects": [
+      "skier",
+      "ski poles",
+      "snowy mountain range",
+      "blue sky",
+      "red circular sign",
+      "ski tracks",
+      "mountain peak",
+      "snow-covered slope",
+      "other skiers in distance",
+      "metal pole",
+      "rocky outcrop",
+      "sunlight glare"
+    ],
+    "text": [
+      "20",
+      "CÔTÉ DE LA SALLE",
+      "5",
+      "10"
+    ]
+  },
+  {
+    "frame": "frame_000003.jpg",
+    "objects": [
+      "skier in white jacket",
+      "snowy mountain peak",
+      "blue sky",
+      "red circular sign",
+      "ski tracks on snow",
+      "ski poles",
+      "snow-covered slope",
+      "mountain range",
+      "ski lift station",
+      "black helmet",
+      "white puffer coat",
+      "sunlight glare"
+    ],
+    "text": [
+      "20",
+      "2]",
+      "COMITE DE LA SALUDE"
+    ]
+  },
+  {
+    "frame": "frame_000004.jpg",
+    "objects": [
+      "skier in orange suit",
+      "skier in dark jacket",
+      "ski poles",
+      "snowy mountain peak",
+      "rocky outcrop",
+      "ski lift tower",
+      "cable car station",
+      "metal support structure",
+      "white utility box",
+      "blue sky",
+      "ski tracks on snow",
+      "group of people at base"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000005.jpg",
+    "objects": [
+      "skier in orange pants",
+      "skier in dark jacket",
+      "ski lift tower",
+      "ski lift cable",
+      "snowy mountain peak",
+      "rocky outcrop",
+      "wooden signpost",
+      "ski lift cabin",
+      "metal support structure",
+      "blue sky",
+      "snow-covered slope",
+      "group of skiers"
+    ],
+    "text": [
+      "15",
+      "ASULI RE",
+      "BROOKLYN EXPRESS",
+      "23"
+    ]
+  },
+  {
+    "frame": "frame_000006.jpg",
+    "objects": [
+      "snowy mountain peak",
+      "ski lift towers",
+      "cable car lines",
+      "wooden signpost",
+      "skiers on slope",
+      "rocky cliff face",
+      "blue sky",
+      "snow-covered building",
+      "metal support structure",
+      "orange safety netting",
+      "ski tracks in snow",
+      "sunlit snowfield"
+    ],
+    "text": [
+      "à SAULIRE",
+      "Information",
+      "SOUTH COUNTRY"
+    ]
+  },
+  {
+    "frame": "frame_000007.jpg",
+    "objects": [
+      "blue sky",
+      "snowy mountain peak",
+      "ski lift tower",
+      "skier in red suit",
+      "skier in black jacket",
+      "ski poles",
+      "snowy slope",
+      "rocky outcrop",
+      "metallic ski lift structure",
+      "white snow grooming equipment",
+      "sun lens flare",
+      "wooden signpost"
+    ],
+    "text": [
+      "Red cross logo on orange background",
+      "Text: 'RED CROSS' below logo"
+    ]
+  },
+  {
+    "frame": "frame_000008.jpg",
+    "objects": [
+      "bright sun",
+      "blue sky",
+      "snowy mountain peak",
+      "communication tower",
+      "ski resort building",
+      "skiers in red gear",
+      "skier in dark jacket",
+      "white snow-covered slope",
+      "rocky mountain ridge",
+      "ski lift station",
+      "ski tracks on snow",
+      "metallic utility box"
+    ],
+    "text": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "frame": "frame_000009.jpg",
+    "objects": [
+      "bright sun",
+      "blue sky",
+      "snowy mountain peak",
+      "ski slope",
+      "skiers",
+      "mountain lodge",
+      "communication tower",
+      "snow-covered ridge",
+      "ski lift station",
+      "rock outcrop",
+      "snowboarder",
+      "skiing trail"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000010.jpg",
+    "objects": [
+      "snowy mountain range",
+      "blue sky",
+      "ski slope",
+      "skier in distance",
+      "black sign with 'Tourette' text",
+      "red and yellow ski pole",
+      "snow-covered building",
+      "rocky cliff face",
+      "ski track marks",
+      "small house on distant hillside",
+      "sunlit snowfield",
+      "mountain peak"
+    ],
+    "text": [
+      "COURCHEVEL"
+    ]
+  },
+  {
+    "frame": "frame_000011.jpg",
+    "objects": [
+      "snowy mountain peak",
+      "blue sky",
+      "sunlight glare",
+      "ski slope",
+      "skier with poles",
+      "red ski gate",
+      "snow-covered ridge",
+      "mountain lodge",
+      "ski lift tower",
+      "rocky cliff face",
+      "snowy valley",
+      "ski tracks"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000012.jpg",
+    "objects": [
+      "blue sky",
+      "sunlight",
+      "snowy mountain slope",
+      "rocky cliff face",
+      "ski tracks",
+      "skier in black gear",
+      "red ski helmet",
+      "ski poles",
+      "mountain lodge",
+      "remote ski resort buildings",
+      "snow-covered peaks",
+      "metal ski lift tower"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000013.jpg",
+    "objects": [
+      "snowy mountain slope",
+      "blue sky",
+      "skier in red jacket",
+      "skier in dark jacket",
+      "ski lift tower",
+      "wooden lodge building",
+      "rock outcrop on hillside",
+      "ski tracks in snow",
+      "red safety pole",
+      "distant snow-covered peaks",
+      "sunlight glare",
+      "snowboarder in distance"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000014.jpg",
+    "objects": [
+      "snowy mountain peak",
+      "blue sky",
+      "ski slope",
+      "skier in red suit",
+      "wooden lodge building",
+      "flag on roof",
+      "red ski pole",
+      "snowy ridge",
+      "rocky mountain face",
+      "group of skiers",
+      "snow-covered trees",
+      "ski lift tower"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000015.jpg",
+    "objects": [
+      "skier in orange jacket",
+      "snowy mountain slope",
+      "ski resort building",
+      "blue sky",
+      "ski tracks on snow",
+      "red ski pole",
+      "snow-covered peak",
+      "group of skiers",
+      "ski lift structure",
+      "flag on building roof",
+      "sunlight glare",
+      "snowy ridge"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000016.jpg",
+    "objects": [
+      "bright sun",
+      "blue sky",
+      "snowy mountain peak",
+      "ski resort building",
+      "flag on pole",
+      "skier in orange suit",
+      "ski poles",
+      "ski tracks in snow",
+      "snow-covered slope",
+      "distant ski lift",
+      "group of skiers",
+      "rocky mountain ridge"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000017.jpg",
+    "objects": [
+      "bright sun",
+      "blue sky",
+      "snowy mountain peak",
+      "ski resort building",
+      "flag on pole",
+      "skier in red suit",
+      "skier with poles",
+      "snowy slope",
+      "ski tracks",
+      "orange safety cones",
+      "distant mountain range",
+      "wooden ski lodge"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000018.jpg",
+    "objects": [
+      "snowy mountain peak",
+      "blue sky",
+      "sunlight glare",
+      "ski tracks",
+      "wooden lodge",
+      "flagpole with flag",
+      "orange safety poles",
+      "group of skiers",
+      "snow-covered roof",
+      "rocky mountain ridge",
+      "ski resort sign",
+      "snowy slope"
+    ],
+    "text": [
+      "Los Pies",
+      "Pies"
+    ]
+  },
+  {
+    "frame": "frame_000019.jpg",
+    "objects": [
+      "Sun",
+      "Snowy mountain peak",
+      "Ski resort building",
+      "Skiers on slope",
+      "Snow-covered ski lift station",
+      "Red ski pole markers",
+      "Blue sky",
+      "Snowy ridge",
+      "Wooden lodge structure",
+      "Group of people standing",
+      "Snowy terrain",
+      "Ski tracks"
+    ],
+    "text": []
+  },
+  {
+    "frame": "frame_000020.jpg",
+    "objects": [
+      "sun",
+      "snowy mountain peak",
+      "ski slope",
+      "skiers",
+      "wooden lodge",
+      "snow-covered roof",
+      "orange safety poles",
+      "green tent",
+      "blue sky",
+      "ski tracks",
+      "mountain range",
+      "people in ski gear"
+    ],
+    "text": [
+      "OUVERT"
+    ]
+  }
+]

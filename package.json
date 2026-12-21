@@ -1,0 +1,34 @@
+{
+  "name": "gopro-frame-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "frame-extractor": "./bin/frame-extractor.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "REQUIREMENTS.md"
+  ],
+  "engines": {
+    "node": "^22.15.0 || ^24.0.0"
+  },
+  "scripts": {
+    "start": "node bin/frame-extractor.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "onnxruntime-node": "1.23.2",
+    "sharp": "0.35.6",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "exifreader": "4.58.0"
+  },
+  "overrides": {
+    "adm-zip": "0.6.1"
+  }
+}
