@@ -172,9 +172,12 @@ test('quality filter is opt-in and independently rejects near-black and flat fra
   assert.equal(await passesQuality(flat, { ...config.quality, enabled: true, exposure: false }), false);
 });
 
-async function writeTestModel(directory) {
+async function writeTestModel(directory, { symbolicImageShape = false } = {}) {
   // Opset 11 ReduceMean on the two spatial axes. Output is the three RGB means per image.
-  const weights = Buffer.from('CAY6qwEKSAoMcGl4ZWxfdmFsdWVzEgxpbWFnZV9lbWJlZHMiClJlZHVjZU1lYW4qDQoEYXhlc0ICAgOgAQcqDwoIa2VlcGRpbXMYAKABAhINdGVzdF9yZ2JfbWVhblorCgxwaXhlbF92YWx1ZXMSGwoZCAESFQoHEgViYXRjaAoCCAMKAggICgIICGIjCgxpbWFnZV9lbWJlZHMSEwoRCAESDQoHEgViYXRjaAoCCANCAhAL', 'base64');
+  const graph = symbolicImageShape
+    ? 'CAY6xwEKSAoMcGl4ZWxfdmFsdWVzEgxpbWFnZV9lbWJlZHMiClJlZHVjZU1lYW4qDQoEYXhlc0ICAgOgAQcqDwoIa2VlcGRpbXMYAKABAhINdGVzdF9yZ2JfbWVhblpHCgxwaXhlbF92YWx1ZXMSNwo1CAESMQoMEgpiYXRjaF9zaXplCg4SDG51bV9jaGFubmVscwoIEgZoZWlnaHQKBxIFd2lkdGhiIwoMaW1hZ2VfZW1iZWRzEhMKEQgBEg0KBxIFYmF0Y2gKAggDQgIQCw=='
+    : 'CAY6qwEKSAoMcGl4ZWxfdmFsdWVzEgxpbWFnZV9lbWJlZHMiClJlZHVjZU1lYW4qDQoEYXhlc0ICAgOgAQcqDwoIa2VlcGRpbXMYAKABAhINdGVzdF9yZ2JfbWVhblorCgxwaXhlbF92YWx1ZXMSGwoZCAESFQoHEgViYXRjaAoCCAMKAggICgIICGIjCgxpbWFnZV9lbWJlZHMSEwoRCAESDQoHEgViYXRjaAoCCANCAhAL';
+  const weights = Buffer.from(graph, 'base64');
   await writeFile(join(directory, 'mean.onnx'), weights);
   const manifest = join(directory, 'manifest.json');
   await writeFile(manifest, JSON.stringify({ model: 'rgb-mean', checkpoint: 'test', file: 'mean.onnx',
@@ -183,19 +186,21 @@ async function writeTestModel(directory) {
   return ['--model', 'rgb-mean', '--pretrained', manifest];
 }
 
-test('runs batched image preprocessing and inference on the Node.js CPU backend', async () => {
+test('runs batched image inference with fixed and symbolic image dimensions', async () => {
   const { createEncoder } = await import('../src/model.js');
   const temporary = await mkdtemp(join(tmpdir(), 'frame-extractor-model-test-'));
   try {
-    const args = await writeTestModel(temporary);
-    const encoder = await createEncoder(parseOptions(['example.mp4', ...args]), { log() {} });
-    try {
-      assert.equal(encoder.configuration.actual_device, 'cpu');
-      const solid = color => ({ pixels: Buffer.from(Array(64).fill(color).flat()), width: 8, height: 8 });
-      const embeddings = await encoder.embed([solid([255, 0, 0]), solid([0, 255, 0])]);
-      assert.deepEqual(embeddings.map(vector => Array.from(vector)), [[1, 0, 0], [0, 1, 0]]);
-    } finally {
-      await encoder.close();
+    const solid = color => ({ pixels: Buffer.from(Array(64).fill(color).flat()), width: 8, height: 8 });
+    for (const symbolicImageShape of [false, true]) {
+      const args = await writeTestModel(temporary, { symbolicImageShape });
+      const encoder = await createEncoder(parseOptions(['example.mp4', ...args]), { log() {} });
+      try {
+        assert.equal(encoder.configuration.actual_device, 'cpu');
+        const embeddings = await encoder.embed([solid([255, 0, 0]), solid([0, 255, 0])]);
+        assert.deepEqual(embeddings.map(vector => Array.from(vector)), [[1, 0, 0], [0, 1, 0]]);
+      } finally {
+        await encoder.close();
+      }
     }
   } finally {
     await rm(temporary, { recursive: true, force: true });

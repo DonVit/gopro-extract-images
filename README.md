@@ -4,7 +4,7 @@ Extract visually distinct stills from an original GoPro MP4. The CLI matches eac
 
 ## Install and run
 
-Install Node.js 22.15 or later in the 22.x series, or Node.js 24.x. For MP4 extraction, install a full FFmpeg 5.1+ build with the `rawvideo` encoder. Put `ffmpeg` and `ffprobe` on `PATH`, or set `FRAME_EXTRACTOR_FFMPEG` and `FRAME_EXTRACTOR_FFPROBE` to their executable paths.
+Install Node.js 22.15 or later in the 22.x series, or Node.js 24.x. For MP4 extraction, install a full FFmpeg 5.1+ build with the `rawvideo` encoder. Put `ffmpeg` and `ffprobe` on `PATH`, or set `FRAME_EXTRACTOR_FFMPEG` and `FRAME_EXTRACTOR_FFPROBE` to their executable paths. [Download FFmpeg](https://ffmpeg.org/download.html)
 
 ```sh
 npm ci
@@ -138,7 +138,7 @@ The image-quality checks use 8-bit luminance with BT.709 coefficients after resi
 
 ### Local ONNX checkpoint
 
-For compatible local image encoders, use `--model NAME --pretrained path/to/manifest.json`. The model accepts an RGB float32 NCHW input with a square image and a dynamic batch or batch size 1. Its output must be a float32 or float64 `[batch, embedding_size]` tensor. The manifest includes `model`, `checkpoint`, `file` (relative to the manifest or absolute), `sha256`, `input`, `output`, `size`, `mean`, and `std`. Supply a standalone ONNX file with its weights included.
+For compatible local image encoders, use `--model NAME --pretrained path/to/manifest.json`. The model accepts an RGB float32 NCHW input with a square image and a dynamic batch or batch size 1. The input may declare symbolic channel or spatial dimensions. The CLI feeds three channels and the square size specified in the manifest. The model output must be a float32 or float64 `[batch, embedding_size]` tensor. The manifest includes `model`, `checkpoint`, `file` (relative to the manifest or absolute), `sha256`, `input`, `output`, `size`, `mean`, and `std`. Supply a standalone ONNX file with its weights included.
 
 ## Verification
 

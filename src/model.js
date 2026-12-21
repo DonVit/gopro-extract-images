@@ -231,11 +231,19 @@ export async function createEncoder(options, { signal, log }) {
   const inputName = model.input ?? session.inputNames[0];
   const outputName = model.output ?? (session.outputNames.length === 1 ? session.outputNames[0] : undefined);
   const input = session.inputMetadata.find(item => item.name === inputName);
-  if (session.inputNames.length !== 1 || !input?.isTensor || input.type !== 'float32' ||
-      input.shape.length !== 4 || input.shape[1] !== 3 || input.shape[2] !== model.size || input.shape[3] !== model.size ||
-      (typeof input.shape[0] === 'number' && input.shape[0] > 1) || !session.outputNames.includes(outputName)) {
+  const expectedShape = [1, 3, model.size, model.size];
+  // The encoder supplies concrete RGB dimensions for symbolic ONNX axes.
+  const validShape = input?.isTensor && input.shape.length === expectedShape.length &&
+    input.shape.every((dimension, axis) => typeof dimension === 'string' || dimension === expectedShape[axis]);
+  if (session.inputNames.length !== 1 || !validShape || input.type !== 'float32' || !session.outputNames.includes(outputName)) {
+    const inputs = session.inputMetadata.map(item => item.isTensor
+      ? `${item.name} ${item.type} ${JSON.stringify(item.shape)}`
+      : item.name);
+    const outputs = session.outputNames.join(', ');
     await session.release();
-    throw new Error('ONNX model must have a single float32 NCHW RGB image input (batch 1 or dynamic) and the configured embedding output');
+    throw new Error(`ONNX encoder ${model.checkpoint} requires one float32 NCHW RGB input named ${inputName} ` +
+      `with shape [batch, 3, ${model.size}, ${model.size}] (batch 1 or dynamic) and ${outputName ? 'output ' + outputName : 'a single embedding output'}. ` +
+      `Found inputs [${inputs.join(', ')}] and outputs [${outputs}].`);
   }
   const batchSize = input.shape[0] === 1 ? 1 : options.batchSize;
   const size = model.size;
