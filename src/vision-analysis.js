@@ -40,6 +40,11 @@ const schema = {
   type: 'object', properties: { items: strings },
   required: ['items'], additionalProperties: false,
 };
+const itemsGrammar = String.raw`root ::= "{" ws "\"items\"" ws ":" ws array ws "}" ws
+array ::= "[" ws (string (ws "," ws string)*)? ws "]"
+string ::= "\"" character* "\""
+character ::= [^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+ws ::= [ \t\r\n]*`;
 const objectPrompt = [
   'Return a JSON object with an items array of up to twelve distinct objects visible in this image.',
   'Include foreground and background subjects, people, equipment, structures, signs, and major landscape features.',
@@ -235,6 +240,39 @@ function labels(values) {
   return [...new Set(values.map(value => value.trim()).filter(Boolean))];
 }
 
+export async function requestVisionLabels(url, image, prompt, { log, signal }) {
+  const timeout = AbortSignal.timeout(300_000);
+  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const attachment = { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image.toString('base64')}` } };
+
+  async function request(format) {
+    const response = await fetch(`${url}/v1/chat/completions`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
+      signal: requestSignal,
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, attachment] }],
+        ...format,
+        cache_prompt: false, reasoning_effort: 'none',
+        temperature: 0, repeat_penalty: 1.1, max_tokens: 768,
+      }),
+    });
+    return { response, body: await response.json() };
+  }
+
+  let { response, body } = await request({ response_format: { type: 'json_object', schema } });
+  if (!response.ok && /Unexpected empty grammar stack/i.test(body.error?.message ?? '')) {
+    log('llama.cpp schema grammar failed. Retrying with a simpler JSON grammar.');
+    ({ response, body } = await request({ grammar: itemsGrammar }));
+  }
+  if (!response.ok) throw new Error(body.error?.message ?? `llama-server returned HTTP ${response.status}`);
+  const choice = body.choices?.[0];
+  const content = choice?.message?.content;
+  if (typeof content !== 'string' || !content.trim() || choice.finish_reason === 'length') {
+    throw new Error(`The local model did not return a complete result (${choice?.finish_reason ?? 'no response'})`);
+  }
+  return labels(JSON.parse(content)?.items);
+}
+
 async function textSheet(regions) {
   const images = await Promise.all(regions.map(region => region.clone()
     .resize({ width: 900, height: 96, fit: 'inside' }).jpeg({ quality: 95 }).toBuffer({ resolveWithObject: true })));
@@ -269,29 +307,7 @@ export async function openVisionAnalysis({ quality, log, signal }) {
     await close();
     throw error;
   }
-  async function ask(prepared, prompt) {
-    const timeout = AbortSignal.timeout(300_000);
-    const response = await fetch(`${server.url}/v1/chat/completions`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: [
-          { type: 'text', text: prompt },
-          { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${prepared.toString('base64')}` } },
-        ] }],
-        response_format: { type: 'json_object', schema },
-        cache_prompt: false, reasoning_effort: 'none',
-        temperature: 0, repeat_penalty: 1.1, max_tokens: 768,
-      }),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error?.message ?? `llama-server returned HTTP ${response.status}`);
-    const choice = result.choices?.[0];
-    if (!choice?.message?.content || choice.finish_reason === 'length') {
-      throw new Error(`The local model did not return a complete result (${choice?.finish_reason ?? 'no response'})`);
-    }
-    return labels(JSON.parse(choice.message.content).items);
-  }
+  const ask = (prepared, prompt) => requestVisionLabels(server.url, prepared, prompt, { log, signal });
   return {
     async recognize(bytes) {
       const input = sharp(bytes);

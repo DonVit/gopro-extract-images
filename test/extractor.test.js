@@ -98,6 +98,31 @@ test('writes Codex frame analysis using a GPS-free attachment and preserves a re
   }
 });
 
+test('retries a llama.cpp grammar failure with the same image and validates the JSON reply', async t => {
+  const { requestVisionLabels } = await import('../src/vision-analysis.js');
+  const requests = [];
+  const messages = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'http://127.0.0.1:20001/v1/chat/completions');
+    requests.push(JSON.parse(options.body));
+    if (requests.length === 1) {
+      return Response.json({ error: { message: 'got exception: Unexpected empty grammar stack after accepting piece: G (38)' } }, { status: 500 });
+    }
+    const content = '{"items":["trail sign","trail sign"]}';
+    return Response.json({ choices: [{ finish_reason: 'stop', message: { content } }] });
+  });
+  const labels = await requestVisionLabels('http://127.0.0.1:20001', Buffer.from('image'), 'Find objects.', {
+    log: message => messages.push(message),
+  });
+  assert.deepEqual(labels, ['trail sign']);
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].response_format.type, 'json_object');
+  assert.equal(requests[1].response_format, undefined);
+  assert.match(requests[1].grammar, /^root ::= /);
+  assert.deepEqual(requests[1].messages, requests[0].messages);
+  assert.equal(messages.length, 1);
+});
+
 test('recognizes printed text with the locally installed Tesseract data', { timeout: 20_000 }, async () => {
   const { openTextReader } = await import('../src/ocr.js');
   const reader = await openTextReader();
