@@ -1,6 +1,12 @@
 # GoPro Frame Extractor
 
-Extract visually distinct stills from an original GoPro MP4. The CLI matches each candidate to a timed GPS fix in the video, then embeds that fix in the selected image as EXIF metadata. On Windows, check an exported JPEG under **File Explorer → Properties → Details → GPS**.
+Extract visually distinct JPEG or PNG stills from an original GoPro MP4 and embed GPS fixes from the camera’s telemetry as EXIF metadata.
+
+The CLI identifies objects and transcribes visible text during extraction. Use `--analyze-only` to run analysis on saved frames. Each preset writes a JSON report with one record per frame.
+
+- `low` runs object detection and OCR locally on the CPU by default.
+- `medium`, `high`, and `higher` run Qwen3-VL locally.
+- `codex` uses the signed-in Codex CLI to send frame copies with embedded GPS metadata removed to OpenAI for analysis.
 
 ## Install and run
 
@@ -72,6 +78,8 @@ Each report is a JSON array with one record per frame. The CLI writes the report
 
 The Qwen presets identify objects from the complete image and use Tesseract and Qwen to transcribe cropped text regions. Inference runs on your machine and works offline once the required files are cached. Distant or blurred lettering can be missed or misread.
 
+When llama.cpp returns an empty grammar stack error, the CLI retries the same request once with a simpler JSON grammar and validates the reply.
+
 The `higher` preset routes more uncertain OCR crops through the 8B model and checks the full image for text when the detector finds no crops.
 
 ### Codex CLI setup
@@ -140,6 +148,8 @@ If the CLIP download is unreachable, the automatic model choice tries a checksum
 ## Output and settings
 
 The result is written to `output/GH010001/` with the extracted images, `metadata.json`, and numbered contact sheets. A result directory must be new for each run. JPEG and PNG files carry latitude and longitude, GPS time when available, and WGS 84 ellipsoid height from a 3D fix. `metadata.json` also records matched GPS sample times and timing offsets. [CIPA EXIF 3.1 standard](https://www.cipa.jp/e/std/std-sec.html)
+
+On Windows, check an exported JPEG under **File Explorer → Properties → Details → GPS**.
 
 By default the CLI samples two frames per second and accepts GPS fixes within one second of a frame. Candidates with missing or stale fixes are skipped, and the run fails if no candidates can be geotagged. Use the original camera MP4 with the GoPro GPMF GPS track. [GoPro telemetry documentation](https://gopro.github.io/gpmf-parser/)
 
